@@ -6,42 +6,42 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Wabbithire Lecture</title>
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE calm, classroom-clear. IDEA a lecture ticket: one admit-one stub per class.
-   PICTURE the player itself. COLOUR deep indigo ground, white card, coral accent.
-   TYPE Manrope. LAYOUT one centred column, player first. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f8,#0f1226);--card:light-dark(#fff,#181c38);--ink:light-dark(#14172e,#eef0ff);--mute:light-dark(#5d6283,#a6abcf);--line:light-dark(#e3e4ef,#2a2f55);--brand:#2b2f8f;--accent:#ff6a3d;--ok:#1f8a5b}
+/* Wabbithire site theme: dark grid canvas, Syne headings, Inter body, DM Mono kickers,
+   orange / green / gold accents, glassy cards, pill buttons. */
+:root{color-scheme:dark;--bg:#121419;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.06);--ink:#f5f5f5;--mute:#a7adb8;--line:rgba(255,255,255,.09);--orange:#ff8d29;--green:#3fce63;--gold:#f5c84c;--accent:var(--orange)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
-header{background:var(--brand);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:10px}
-header img{width:30px;height:30px;border-radius:8px}
-header b{font-weight:800;letter-spacing:.01em;font-size:18px}
-main{max-width:980px;margin:0 auto;padding:24px max(4vw,14px) 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(110% 75% at 50% 30%,rgba(40,52,92,.7) 0%,transparent 65%),linear-gradient(to right,rgba(80,86,104,.28) 1px,transparent 1px),linear-gradient(rgba(80,86,104,.28) 1px,transparent 1px);background-size:100% 100%,52px 52px,52px 52px;background-attachment:fixed}
+header{padding:14px max(5vw,16px);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);background:rgba(18,20,25,.6);position:sticky;top:0;z-index:2}
+header img{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.9)}
+header b{font-weight:600;letter-spacing:-.01em;font-size:15px}
+main{max-width:980px;margin:0 auto;padding:28px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .player{position:relative;aspect-ratio:16/9;background:#000}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .meta{padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--mute);font-size:15px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.notice{padding:48px 24px;text-align:center}
-.notice .big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;margin:10px 0}
-.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:light-dark(#eef0ff,#242a5c);color:var(--brand);font-weight:700;font-size:14px}
-:root:not([data-theme=light]) .pill{color:light-dark(var(--brand),#c9ccff)}
+h1{font-family:Syne,Inter,sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);line-height:1.1;margin:2px 0 6px;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px}
+.kick,.meta .sub:first-child{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--orange);color:#14110c;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.notice{padding:52px 24px;text-align:center}
+.notice .big{font-family:Syne,Inter,sans-serif;font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.08;margin:14px 0 10px;text-wrap:balance}
+.pill{display:inline-block;padding:5px 12px;border-radius:11px;background:rgba(245,200,76,.07);border:1px solid rgba(245,200,76,.2);color:var(--gold);font:500 11px/1.4 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 ol{list-style:none;margin:0;padding:0}
 li.row{display:flex;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
 li.row:first-child{border-top:0}
-.num{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:light-dark(#eef0ff,#242a5c)}
+.num{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:500 13px "DM Mono",monospace;background:var(--card2);border:1px solid var(--line)}
 .grow{flex:1}
-.when{color:var(--mute);font-size:14px;white-space:nowrap}
-.live .num{background:var(--accent);color:#fff}
-.done{opacity:.55}
-.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:20px}
+.when{color:var(--mute);font-size:13px;white-space:nowrap}
+.live .num{background:rgba(63,206,99,.12);border-color:rgba(63,206,99,.45);color:var(--green)}
+.done{opacity:.45}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:22px;font-family:"DM Mono",monospace}
 .skel{height:300px;display:grid;place-items:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
