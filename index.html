@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wabbithire Lecture</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, classroom-clear. IDEA a lecture ticket: one admit-one stub per class.
+   PICTURE the player itself. COLOUR deep indigo ground, white card, coral accent.
+   TYPE Manrope. LAYOUT one centred column, player first. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f8,#0f1226);--card:light-dark(#fff,#181c38);--ink:light-dark(#14172e,#eef0ff);--mute:light-dark(#5d6283,#a6abcf);--line:light-dark(#e3e4ef,#2a2f55);--brand:#2b2f8f;--accent:#ff6a3d;--ok:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+header{background:var(--brand);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:10px}
+header img{width:30px;height:30px;border-radius:8px}
+header b{font-weight:800;letter-spacing:.01em;font-size:18px}
+main{max-width:980px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.player{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.meta{padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.notice{padding:48px 24px;text-align:center}
+.notice .big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;margin:10px 0}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:light-dark(#eef0ff,#242a5c);color:var(--brand);font-weight:700;font-size:14px}
+:root:not([data-theme=light]) .pill{color:light-dark(var(--brand),#c9ccff)}
+ol{list-style:none;margin:0;padding:0}
+li.row{display:flex;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+li.row:first-child{border-top:0}
+.num{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:light-dark(#eef0ff,#242a5c)}
+.grow{flex:1}
+.when{color:var(--mute);font-size:14px;white-space:nowrap}
+.live .num{background:var(--accent);color:#fff}
+.done{opacity:.55}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:20px}
+.skel{height:300px;display:grid;place-items:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><img src="icon.png" alt=""><b>Wabbithire</b></header>
+<main id="app"><div class="card skel">Loading your lecture…</div></main>
+<script>
+{
+const API = "https://nlmkkrmrezsbovkvkcdc.supabase.co/functions/v1/watch";
+const KEY = "sb_publishable_AZFaTNUGkaOizOKICFAimg_MKfGizHa";
+const app = document.getElementById("app");
+const q = new URLSearchParams(location.search);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+
+function notice(title, big, text, extra = "") {
+  app.innerHTML = `<div class="card notice"><span class="pill">${esc(title)}</span><div class="big">${esc(big)}</div><p class="sub">${esc(text)}</p>${extra}</div>`;
+}
+
+async function get(params) {
+  const r = await fetch(API + "?" + new URLSearchParams(params), {headers: {apikey: KEY}});
+  return r.json();
+}
+
+async function showLecture(slug) {
+  const d = await get({l: slug});
+  const head = d.course ? `${d.course} · ${d.batch}` : "";
+  if (d.state === "not_found" || d.error) return notice("Link not found", "This link doesn't work", "Check that you copied the whole link, or ask your trainer for a new one.");
+  const back = d.batch_slug ? `<p><a class="btn ghost" href="?b=${esc(d.batch_slug)}">See all lectures of this batch</a></p>` : "";
+  if (d.state === "not_yet") return notice(head, `Lecture ${d.seq} opens on ${fmt(d.live_date)}`, `“${d.title}” will be available from ${fmt(d.live_date)} until ${fmt(d.last_day)}.`, back);
+  if (d.state === "expired") return notice(head, "This link has expired", `“${d.title}” was available until ${fmt(d.last_day)}. Contact your trainer if you still need it.`, back);
+  if (d.state === "revoked") return notice(head, "This link has been turned off", "Contact your trainer if you think this is a mistake.", back);
+
+  document.title = `${d.title} · Wabbithire`;
+  const dl = `${API}?l=${encodeURIComponent(slug)}&dl=1&apikey=${KEY}`;
+  app.innerHTML = `
+    <div class="card">
+      <div class="player">${d.processing
+        ? `<div class="skel" style="height:100%;color:#ccc">This video is still processing. Please check back in a little while.</div>`
+        : `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(d.vimeo_id)}?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(d.title)}"></iframe>`}</div>
+      <div class="meta">
+        <div><div class="sub">${esc(head)} · Lecture ${d.seq}</div><h1>${esc(d.title)}</h1>
+        <div class="sub">Available until ${esc(fmt(d.last_day))}</div></div>
+        ${d.can_download && !d.processing ? `<a class="btn" href="${esc(dl)}" rel="noopener">⬇ Download</a>` : ""}
+      </div>
+    </div>${back ? `<div style="margin-top:14px">${back}</div>` : ""}
+    <p class="foot">Please don't share this link. It's meant for students of this batch only.</p>`;
+}
+
+async function showBatch(slug) {
+  const d = await get({b: slug});
+  if (d.state !== "batch") return notice("Link not found", "This link doesn't work", "Ask your trainer for a new link.");
+  document.title = `${d.batch} · Wabbithire`;
+  const rows = d.lectures.map(x => {
+    const cls = x.state === "live" ? "live" : (x.state === "expired" || x.state === "revoked") ? "done" : "";
+    const when = x.state === "live" ? `Until ${fmt(x.last_day)}` : x.state === "not_yet" ? `Opens ${fmt(x.live_date)}` : x.state === "expired" ? "Expired" : "Turned off";
+    const action = x.state === "live" ? `<a class="btn" href="?l=${esc(x.slug)}">Watch</a>` : `<span class="when">${esc(when)}</span>`;
+    return `<li class="row ${cls}"><span class="num">${x.seq}</span><div class="grow"><b>${esc(x.title)}</b>${x.state === "live" ? `<div class="when">${esc(when)}</div>` : ""}</div>${action}</li>`;
+  }).join("");
+  app.innerHTML = `<div style="margin-bottom:16px"><div class="sub">${esc(d.course || "")}</div><h1>${esc(d.batch)}</h1></div>
+    <div class="card"><ol>${rows || `<li class="row">No lectures yet.</li>`}</ol></div>
+    <p class="foot">Each lecture opens on its date and stays open for a limited time.</p>`;
+}
+
+const run = q.get("l") ? showLecture(q.get("l")) : q.get("b") ? showBatch(q.get("b")) : Promise.resolve(notice("Wabbithire", "Lectures", "Open the lecture link your trainer sent you."));
+run.catch(() => notice("Connection problem", "Couldn't load this page", "Check your internet connection and refresh."));
+}
+</script>
+</body>
+</html>
