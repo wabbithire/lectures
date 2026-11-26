@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Wabbithire Lectures">
+<title>Wabbithire Lectures</title>
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm teaching office. IDEA a class register: batches as rows of dated lecture stubs.
+   PICTURE the schedule table itself. COLOUR indigo rail, white sheets, coral accent for "live".
+   TYPE Manrope. LAYOUT left rail nav, one working sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f8,#0f1226);--card:light-dark(#fff,#181c38);--ink:light-dark(#14172e,#eef0ff);--mute:light-dark(#5d6283,#a6abcf);--line:light-dark(#e3e4ef,#2a2f55);--soft:light-dark(#eef0ff,#232850);--brand:#2b2f8f;--accent:#ff6a3d;--ok:light-dark(#1d7f54,#4fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{background:var(--brand);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:4px 10px 18px}
+nav .logo img{width:30px;height:30px;border-radius:8px}
+nav button{background:none;border:0;color:#dfe1ff;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:700;min-height:44px}
+nav button.on{background:rgba(255,255,255,.14);color:#fff}
+nav .sp{flex:1}
+main{padding:24px clamp(14px,3vw,36px) 60px;max-width:1200px;width:100%}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 4px}
+h2{font-size:19px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;white-space:nowrap}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row>.f{flex:1 1 180px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);border-top:0;font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowrap{white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--soft)}
+.tag.live{background:var(--accent);color:#fff}
+.tag.not_yet{background:var(--soft);color:var(--ink)}
+.tag.expired,.tag.revoked{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.tag.ready{color:var(--ok)}.tag.error{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:3px 6px 3px 12px;font-size:13px;font-weight:700}
+.chip button{border:0;background:none;cursor:pointer;width:24px;height:24px;border-radius:99px}
+.bcard{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.bcard:hover{border-color:var(--accent)}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.q{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.q .bar{flex:1;margin:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.err{color:var(--bad);font-weight:700;margin-top:8px}
+.login{max-width:420px;margin:12vh auto;padding:0 16px}
+.empty{color:var(--mute);padding:20px;text-align:center}
+.mini{width:70px!important;min-height:32px!important;padding:4px 8px!important;font-size:14px!important}
+ol.steps{padding-left:20px;margin:6px 0}
+ol.steps li{margin:4px 0}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.shell{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;padding:8px}nav .logo{padding:6px 10px;width:100%}nav .sp{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const API = "https://nlmkkrmrezsbovkvkcdc.supabase.co/functions/v1/admin";
+const KEY = "sb_publishable_AZFaTNUGkaOizOKICFAimg_MKfGizHa";
+const STUDENT_BASE = new URL("../", location.href).href;
+const root = document.getElementById("root");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"}) : "";
+const fmtY = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}) : "";
+const STATE = {live:"Live", not_yet:"Upcoming", expired:"Expired", revoked:"Turned off"};
+const lectureUrl = slug => STUDENT_BASE + "?l=" + slug;
+const batchUrl = slug => STUDENT_BASE + "?b=" + slug;
+
+let token = null; try { token = localStorage.getItem("wab_admin"); } catch {}
+let D = null, view = "today", sel = {course: null, batch: null}, draft = null, uploads = [];
+
+function toast(t) { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); }
+async function copy(text, msg = "Copied") { try { await navigator.clipboard.writeText(text); toast(msg); } catch { prompt("Copy this:", text); } }
+
+async function api(action, payload = {}) {
+  const r = await fetch(API, {method: "POST", headers: {"content-type": "application/json", apikey: KEY, "x-admin-token": token || ""}, body: JSON.stringify({action, ...payload})});
+  const j = await r.json().catch(() => ({error: "Server error"}));
+  if (j.auth === false) { setToken(null); renderLogin(false); throw new Error(j.error); }
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+function setToken(t) { token = t; try { t ? localStorage.setItem("wab_admin", t) : localStorage.removeItem("wab_admin"); } catch {} }
+async function act(action, payload, okMsg) {
+  try { const r = await api(action, payload); if (okMsg) toast(okMsg); await refresh(); return r; }
+  catch (e) { toast(e.message); throw e; }
+}
+async function refresh() { D = await api("data"); render(); }
+
+// ---------- schedule preview (same rule as the server) ----------
+const addDays = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+const isWeekend = d => [0, 6].includes(new Date(d + "T00:00:00Z").getUTCDay());
+function buildSchedule(start, count, off) { const o = new Set(off), out = []; let d = start; for (let i = 0; i < count; i++) { let g = 0; while ((isWeekend(d) || o.has(d)) && g++ < 400) d = addDays(d, 1); out.push(d); d = addDays(d, 2); } return out; }
+
+// ---------- login ----------
+async function boot() {
+  root.innerHTML = `<div class="login sub">Loading…</div>`;
+  try {
+    const s = await api("status");
+    if (s.authed) { await afterLogin(); return; }
+    renderLogin(s.setup_needed);
+  } catch (e) { root.innerHTML = `<div class="login"><div class="card"><b>Couldn't reach the server.</b><p class="sub">${esc(e.message)}</p><button class="btn" id="retry">Try again</button></div></div>`; document.getElementById("retry").onclick = boot; }
+}
+function renderLogin(setup) {
+  root.innerHTML = `<div class="login"><div class="card">
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><img src="../icon.png" width="40" height="40" style="border-radius:10px" alt=""><div><h2 style="margin:0">Wabbithire Lectures</h2><div class="sub">${setup ? "First time here: choose an admin password." : "Admin login"}</div></div></div>
+    <form id="lf"><label for="pw">${setup ? "New password (8+ characters)" : "Password"}</label><input id="pw" type="password" autocomplete="${setup ? "new-password" : "current-password"}" required>
+    ${setup ? `<label for="pw2" style="margin-top:10px">Repeat password</label><input id="pw2" type="password" autocomplete="new-password" required>` : ""}
+    <div style="margin-top:14px"><button class="btn pri" style="width:100%">${setup ? "Set password" : "Log in"}</button></div><div class="err" id="le"></div></form></div></div>`;
+  document.getElementById("lf").onsubmit = async e => {
+    e.preventDefault();
+    const pw = document.getElementById("pw").value, le = document.getElementById("le");
+    if (setup && pw !== document.getElementById("pw2").value) { le.textContent = "Passwords don't match."; return; }
+    try { const r = await api(setup ? "setup" : "login", {password: pw}); setToken(r.token); await afterLogin(); }
+    catch (err) { le.textContent = err.message; }
+  };
+}
+async function afterLogin() {
+  await refresh();
+  const host = location.hostname;
+  if (host && host.includes(".") && D.settings.embed_domain !== host) { try { await api("set_embed_domain", {domain: host}); D.settings.embed_domain = host; } catch {} }
+  if (!D.settings.vimeo_connected) { view = "settings"; render(); }
+}
+
+// ---------- shell ----------
+function render() {
+  const tabs = [["today", "Today"], ["batches", "Batches"], ["courses", "Courses"], ["settings", "Settings"]];
+  root.innerHTML = `<div class="shell"><nav><div class="logo"><img src="../icon.png" alt="">Wabbithire</div>
+    ${tabs.map(([k, t]) => `<button data-tab="${k}" class="${view === k ? "on" : ""}">${t}</button>`).join("")}<div class="sp"></div></nav><main id="m"></main></div>`;
+  root.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { view = b.dataset.tab; sel.batch = null; draft = null; render(); });
+  const m = document.getElementById("m");
+  ({today: vToday, batches: vBatches, courses: vCourses, settings: vSettings})[view](m);
+}
+const courseName = id => D.courses.find(c => c.id === id)?.name || "—";
+const lecture = id => D.lectures.find(l => l.id === id);
+const batchLinks = id => D.links.filter(l => l.batch_id === id).sort((a, b) => a.seq - b.seq);
+
+// ---------- Today ----------
+function vToday(m) {
+  const tomorrow = addDays(D.today, 1);
+  const groups = D.batches.map(b => ({b, today: batchLinks(b.id).filter(l => l.live_date === D.today && l.state === "live"), next: batchLinks(b.id).filter(l => l.live_date > D.today && !l.revoked).slice(0, 1), live: batchLinks(b.id).filter(l => l.state === "live")}));
+  const active = groups.filter(g => g.today.length || g.next.length || g.live.length);
+  m.innerHTML = `<div class="top"><div><h1>Today</h1><div class="sub">${esc(fmtY(D.today))}</div></div><button class="btn pri" id="nb">+ New batch</button></div>
+    ${!D.settings.vimeo_connected ? `<div class="card"><b>Connect Vimeo to start.</b> <a href="#" id="gos">Go to Settings</a></div>` : ""}
+    ${active.length ? active.map(g => `<div class="card"><div class="top" style="margin:0 0 8px"><div><h2 style="margin:0">${esc(g.b.name)}</h2><div class="sub">${esc(courseName(g.b.course_id))}</div></div>
+      ${g.today.length ? `<button class="btn pri sm" data-copytoday="${g.b.id}">Copy today's message</button>` : ""}</div>
+      ${g.today.length ? g.today.map(l => `<div><span class="tag live">Goes live today</span> Lecture ${l.seq}: <b>${esc(lecture(l.lecture_id)?.title)}</b> <span class="sub">until ${esc(fmt(l.last_day))}</span></div>`).join("") : `<div class="sub">Nothing goes live today.</div>`}
+      ${g.next.length ? `<div class="sub" style="margin-top:6px">Next: Lecture ${g.next[0].seq}, ${esc(lecture(g.next[0].lecture_id)?.title)} on ${esc(fmt(g.next[0].live_date))}${g.next[0].live_date === tomorrow ? " (tomorrow)" : ""}</div>` : ""}
+      <div class="sub" style="margin-top:6px">${g.live.length} lecture link${g.live.length === 1 ? "" : "s"} open right now · <a href="#" data-openb="${g.b.id}">Open batch</a></div></div>`).join("")
+    : `<div class="card empty">No running batches. Create one to get its lecture links.</div>`}`;
+  m.querySelector("#nb").onclick = () => { view = "batches"; draft = newDraft(); render(); };
+  m.querySelector("#gos")?.addEventListener("click", e => { e.preventDefault(); view = "settings"; render(); });
+  m.querySelectorAll("[data-openb]").forEach(a => a.onclick = e => { e.preventDefault(); view = "batches"; sel.batch = a.dataset.openb; render(); });
+  m.querySelectorAll("[data-copytoday]").forEach(b => b.onclick = () => {
+    const g = groups.find(x => x.b.id === b.dataset.copytoday);
+    copy(`*${g.b.name}*\n` + g.today.map(l => `Lecture ${l.seq}: ${lecture(l.lecture_id)?.title}\nAvailable until ${fmtY(l.last_day)}\n${lectureUrl(l.slug)}`).join("\n\n"), "Message copied");
+  });
+}
+
+// ---------- Batches ----------
+const newDraft = () => ({name: "", course_id: D.courses[0]?.id || "", start_date: addDays(D.today, 1), expiry_days: 7, off_days: []});
+function vBatches(m) {
+  if (draft) return vBatchForm(m);
+  if (sel.batch && D.batches.find(b => b.id === sel.batch)) return vBatch(m, D.batches.find(b => b.id === sel.batch));
+  m.innerHTML = `<div class="top"><div><h1>Batches</h1><div class="sub">Each batch gets its own dated lecture links.</div></div><button class="btn pri" id="nb">+ New batch</button></div>
+    ${D.batches.length ? `<div class="grid">${D.batches.map(b => { const ls = batchLinks(b.id), done = ls.filter(l => l.live_date <= D.today).length, live = ls.filter(l => l.state === "live").length;
+      return `<button class="card bcard" data-b="${b.id}"><h2 style="margin:0 0 2px">${esc(b.name)}</h2><div class="sub">${esc(courseName(b.course_id))} · starts ${esc(fmtY(b.start_date))}</div>
+      <div style="margin-top:8px;font-size:14px"><b>${ls.length}</b> lectures · <b>${live}</b> live now · ends ${esc(fmt(ls.at(-1)?.live_date))}</div><div class="bar"><i style="width:${ls.length ? Math.round(done / ls.length * 100) : 0}%"></i></div></button>`; }).join("")}</div>`
+    : `<div class="card empty">No batches yet.</div>`}`;
+  m.querySelector("#nb").onclick = () => { if (!D.courses.length) { toast("Create a course first"); view = "courses"; render(); return; } draft = newDraft(); render(); };
+  m.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { sel.batch = b.dataset.b; render(); });
+}
+
+function offDayChips(list, attr) { return `<div class="chips">${list.length ? list.sort().map(d => `<span class="chip">${esc(fmtY(d))}<button type="button" ${attr}="${d}" aria-label="Remove">✕</button></span>`).join("") : `<span class="sub">Saturdays and Sundays are always skipped.</span>`}</div>`; }
+
+function vBatchForm(m) {
+  const d = draft, lecs = D.lectures.filter(l => l.course_id === d.course_id);
+  const dates = d.start_date ? buildSchedule(d.start_date, lecs.length, d.off_days) : [];
+  m.innerHTML = `<div class="top"><div><h1>New batch</h1><div class="sub">Lectures go out on alternate days, skipping weekends and your off days.</div></div><button class="btn" id="cx">Cancel</button></div>
+    <div class="card"><div class="row">
+      <div class="f"><label for="bn">Batch name</label><input id="bn" type="text" placeholder="e.g. Social Media – Dec 2026" value="${esc(d.name)}"></div>
+      <div class="f"><label for="bc">Course</label><select id="bc">${D.courses.map(c => `<option value="${c.id}" ${c.id === d.course_id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div></div>
+      <div class="row" style="margin-top:12px">
+      <div class="f"><label for="bs">Start date</label><input id="bs" type="date" value="${esc(d.start_date)}"></div>
+      <div class="f"><label for="be">Each link works for (days)</label><input id="be" type="number" min="1" max="365" value="${d.expiry_days}"></div>
+      <div class="f"><label for="bo">Add an off day</label><div class="row" style="flex-wrap:nowrap"><input id="bo" type="date"><button class="btn" id="boa" type="button">Add</button></div></div></div>
+      ${offDayChips(d.off_days, "data-rmoff")}
+    </div>
+    <div class="card"><h2>Schedule preview · ${lecs.length} lectures</h2>
+      ${lecs.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Lecture</th><th>Opens</th><th>Last day</th></tr></thead><tbody>${lecs.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(l.title)}</td><td class="nowrap">${esc(fmt(dates[i]))}</td><td class="nowrap">${esc(fmt(addDays(dates[i], d.expiry_days - 1)))}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty">This course has no lectures yet. Add them under Courses; the batch will pick them up automatically.</div>`}
+      <div style="margin-top:14px"><button class="btn pri" id="bsave">Create batch & links</button></div></div>`;
+  const sync = () => { d.name = m.querySelector("#bn").value; d.course_id = m.querySelector("#bc").value; d.start_date = m.querySelector("#bs").value; d.expiry_days = Math.max(1, Math.min(365, +m.querySelector("#be").value || 7)); };
+  m.querySelector("#cx").onclick = () => { draft = null; render(); };
+  ["#bc", "#bs", "#be"].forEach(s => m.querySelector(s).onchange = () => { sync(); render(); });
+  m.querySelector("#bn").oninput = sync;
+  m.querySelector("#boa").onclick = () => { const v = m.querySelector("#bo").value; sync(); if (v && !d.off_days.includes(v)) d.off_days.push(v); render(); };
+  m.querySelectorAll("[data-rmoff]").forEach(b => b.onclick = () => { sync(); d.off_days = d.off_days.filter(x => x !== b.dataset.rmoff); render(); });
+  m.querySelector("#bsave").onclick = async e => { sync(); if (!d.name.trim()) return toast("Give the batch a name"); e.target.disabled = true;
+    try { const b = await act("batch_create", d, "Batch created"); draft = null; sel.batch = b.id; render(); } catch { e.target.disabled = false; } };
+}
+
+function vBatch(m, b) {
+  const ls = batchLinks(b.id);
+  let off = [...(b.off_days || [])];
+  m.innerHTML = `<div class="top"><div><a href="#" id="bk" class="sub">← All batches</a><h1>${esc(b.name)}</h1><div class="sub">${esc(courseName(b.course_id))}</div></div>
+    <div class="row"><button class="btn" id="cpb">Copy batch page link</button><button class="btn pri" id="cpa">Copy all lecture links</button></div></div>
+    <div class="card"><div class="row">
+      <div class="f"><label for="en">Name</label><input id="en" type="text" value="${esc(b.name)}"></div>
+      <div class="f"><label for="es">Start date</label><input id="es" type="date" value="${esc(b.start_date)}"></div>
+      <div class="f"><label for="ee">Link works for (days)</label><input id="ee" type="number" min="1" max="365" value="${b.expiry_days}"></div>
+      <div class="f"><label for="eo">Add an off day</label><div class="row" style="flex-wrap:nowrap"><input id="eo" type="date"><button class="btn" id="eoa" type="button">Add</button></div></div></div>
+      <div id="offc">${offDayChips(off, "data-rmoff")}</div>
+      <div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn pri" id="esave">Save & reschedule</button><button class="btn danger" id="edel">Delete batch</button></div>
+      <div class="sub" style="margin-top:6px">Changing dates keeps every link the same; only the dates they open and close move.</div></div>
+    <div class="card"><h2>Lecture links</h2>${ls.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Lecture</th><th>Opens</th><th>Last day</th><th>Status</th><th>Days</th><th>Download</th><th class="n">Views</th><th></th></tr></thead><tbody>
+      ${ls.map(l => `<tr><td>${l.seq}</td><td>${esc(lecture(l.lecture_id)?.title)}</td><td class="nowrap">${esc(fmt(l.live_date))}</td><td class="nowrap">${esc(fmt(l.last_day))}</td>
+        <td><span class="tag ${l.state}">${STATE[l.state]}</span></td>
+        <td><input class="mini" type="number" min="1" max="365" value="${l.expiry_days}" data-exp="${l.slug}" aria-label="Days open"></td>
+        <td><input type="checkbox" ${l.allow_download ? "checked" : ""} data-dl="${l.slug}" aria-label="Allow download"></td>
+        <td class="n">${l.views} / ${l.downloads}⬇</td>
+        <td class="nowrap"><button class="btn sm" data-cp="${l.slug}">Copy</button> <button class="btn sm ${l.revoked ? "" : "danger"}" data-rv="${l.slug}" data-v="${l.revoked ? 0 : 1}">${l.revoked ? "Turn on" : "Turn off"}</button></td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty">The course has no lectures yet.</div>`}</div>`;
+  const rerenderOff = () => { m.querySelector("#offc").innerHTML = offDayChips(off, "data-rmoff"); bindOff(); };
+  const bindOff = () => m.querySelectorAll("[data-rmoff]").forEach(x => x.onclick = () => { off = off.filter(d => d !== x.dataset.rmoff); rerenderOff(); });
+  bindOff();
+  m.querySelector("#eoa").onclick = () => { const v = m.querySelector("#eo").value; if (v && !off.includes(v)) off.push(v); rerenderOff(); };
+  m.querySelector("#bk").onclick = e => { e.preventDefault(); sel.batch = null; render(); };
+  m.querySelector("#cpb").onclick = () => copy(`*${b.name}*\nAll your lectures in one place:\n${batchUrl(b.slug)}`, "Batch link copied");
+  m.querySelector("#cpa").onclick = () => copy(`*${b.name}*\n\n` + ls.filter(l => !l.revoked).map(l => `Lecture ${l.seq}: ${lecture(l.lecture_id)?.title}\nOpens ${fmtY(l.live_date)}, available until ${fmtY(l.last_day)}\n${lectureUrl(l.slug)}`).join("\n\n"), "All links copied");
+  m.querySelector("#esave").onclick = () => act("batch_update", {id: b.id, name: m.querySelector("#en").value, start_date: m.querySelector("#es").value, expiry_days: +m.querySelector("#ee").value, off_days: off}, "Saved");
+  m.querySelector("#edel").onclick = () => { if (confirm(`Delete "${b.name}"? All its links stop working. This can't be undone.`)) act("batch_delete", {id: b.id}, "Batch deleted").then(() => { sel.batch = null; render(); }); };
+  m.querySelectorAll("[data-cp]").forEach(x => x.onclick = () => copy(lectureUrl(x.dataset.cp), "Link copied"));
+  m.querySelectorAll("[data-rv]").forEach(x => x.onclick = () => act("link_update", {slug: x.dataset.rv, revoked: x.dataset.v === "1"}, x.dataset.v === "1" ? "Link turned off" : "Link turned on"));
+  m.querySelectorAll("[data-dl]").forEach(x => x.onchange = () => act("link_update", {slug: x.dataset.dl, allow_download: x.checked}, "Saved"));
+  m.querySelectorAll("[data-exp]").forEach(x => x.onchange = () => act("link_update", {slug: x.dataset.exp, expiry_days_override: +x.value === b.expiry_days ? null : +x.value}, "Saved"));
+}
+
+// ---------- Courses ----------
+function vCourses(m) {
+  if (!sel.course || !D.courses.find(c => c.id === sel.course)) sel.course = D.courses[0]?.id || null;
+  const c = D.courses.find(x => x.id === sel.course);
+  const lecs = c ? D.lectures.filter(l => l.course_id === c.id) : [];
+  m.innerHTML = `<div class="top"><div><h1>Courses</h1><div class="sub">A course is the ordered list of lectures. Every batch of that course uses this order.</div></div>
+    <form class="row" id="cf"><input id="cn" type="text" placeholder="New course name" style="width:220px"><button class="btn pri">+ Add course</button></form></div>
+    ${D.courses.length ? `<div class="row" style="margin-bottom:14px">${D.courses.map(x => `<button class="btn ${x.id === sel.course ? "pri" : ""}" data-c="${x.id}">${esc(x.name)}</button>`).join("")}</div>` : `<div class="card empty">Create your first course, e.g. "Social Media".</div>`}
+    ${c ? `<div class="card"><div class="top" style="margin-bottom:6px"><h2 style="margin:0">${esc(c.name)} · ${lecs.length} lectures</h2><div class="row"><button class="btn sm" id="crn">Rename</button><button class="btn sm danger" id="cdl">Delete course</button></div></div>
+      ${lecs.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Title</th><th>Video</th><th></th></tr></thead><tbody>${lecs.map((l, i) => `<tr><td>${i + 1}</td>
+        <td><input type="text" value="${esc(l.title)}" data-t="${l.id}" aria-label="Lecture title"></td>
+        <td><span class="tag ${l.status}">${({ready: "Ready", processing: "Processing", uploading: "Uploading", error: "Failed"})[l.status] || esc(l.status)}</span></td>
+        <td class="nowrap"><button class="btn sm" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-dn="${i}" ${i < lecs.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button> <button class="btn sm danger" data-del="${l.id}">Remove</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">No lectures yet. Upload videos from your Mac below.</div>`}
+    </div>
+    <div class="card"><h2>Upload lectures from your Mac</h2>
+      <div class="drop" id="dz"><p style="margin:0 0 10px"><b>Drag video files here</b> or</p><label class="btn pri" style="display:inline-flex">Choose videos<input id="fi" type="file" accept="video/*" multiple hidden></label>
+      <p class="sub" style="margin:10px 0 0">They're added in alphabetical order of file name, so name them "01 Intro.mp4", "02 …". Keep this window open while uploading.</p></div>
+      <div id="uq">${uploads.map(u => `<div class="q"><span style="width:40%">${esc(u.name)}</span><div class="bar"><i style="width:${u.pct}%"></i></div><span class="sub nowrap">${esc(u.msg)}</span></div>`).join("")}</div></div>
+    <div class="card"><h2>Or add videos already on Vimeo</h2><label for="iv">Paste Vimeo links, one per line</label><textarea id="iv" placeholder="https://vimeo.com/123456789"></textarea>
+      <label style="font-weight:500;margin-top:8px"><input type="checkbox" id="lk" checked> Lock these videos so they only play through your Wabbithire links (hides them on vimeo.com)</label>
+      <div style="margin-top:10px"><button class="btn pri" id="ib">Add videos</button></div></div>` : ""}`;
+  m.querySelector("#cf").onsubmit = async e => { e.preventDefault(); const n = m.querySelector("#cn").value.trim(); if (!n) return; const r = await act("course_create", {name: n}, "Course added"); sel.course = r.id; render(); };
+  m.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { sel.course = b.dataset.c; render(); });
+  if (!c) return;
+  m.querySelector("#crn").onclick = () => { const n = prompt("New name", c.name); if (n && n.trim()) act("course_rename", {id: c.id, name: n}, "Renamed"); };
+  m.querySelector("#cdl").onclick = () => { if (confirm(`Delete course "${c.name}"? Videos stay in your Vimeo account.`)) act("course_delete", {id: c.id}, "Course deleted"); };
+  m.querySelectorAll("[data-t]").forEach(x => x.onchange = () => act("lecture_update", {id: x.dataset.t, title: x.value}, "Saved"));
+  const move = (i, j) => { const ids = lecs.map(l => l.id); [ids[i], ids[j]] = [ids[j], ids[i]]; act("lecture_reorder", {course_id: c.id, ids}, "Order saved"); };
+  m.querySelectorAll("[data-up]").forEach(x => x.onclick = () => move(+x.dataset.up, +x.dataset.up - 1));
+  m.querySelectorAll("[data-dn]").forEach(x => x.onclick = () => move(+x.dataset.dn, +x.dataset.dn + 1));
+  m.querySelectorAll("[data-del]").forEach(x => x.onclick = () => { if (confirm("Remove this lecture from the course? Its links in every batch stop working. The video stays in Vimeo.")) act("lecture_delete", {id: x.dataset.del}, "Removed"); });
+  const dz = m.querySelector("#dz");
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add("over"); };
+  dz.ondragleave = () => dz.classList.remove("over");
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove("over"); queue([...e.dataTransfer.files], c.id); };
+  m.querySelector("#fi").onchange = e => queue([...e.target.files], c.id);
+  m.querySelector("#ib").onclick = e => { const urls = m.querySelector("#iv").value; if (!urls.trim()) return; e.target.disabled = true; act("lecture_import", {course_id: c.id, urls, lock: m.querySelector("#lk").checked}, "Videos added").catch(() => { e.target.disabled = false; }); };
+}
+
+// ---------- uploads (tus, straight from your Mac to Vimeo) ----------
+let uploading = false;
+function queue(files, courseId) {
+  if (!D.settings.vimeo_connected) { toast("Connect Vimeo in Settings first"); return; }
+  files.filter(f => f.type.startsWith("video/") || /\.(mp4|mov|m4v|mkv|webm|avi)$/i.test(f.name))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}))
+    .forEach(f => uploads.push({file: f, name: f.name, courseId, pct: 0, msg: "Waiting"}));
+  paintQueue(); pump();
+}
+function paintQueue() { const el = document.getElementById("uq"); if (el) el.innerHTML = uploads.map(u => `<div class="q"><span style="width:40%">${esc(u.name)}</span><div class="bar"><i style="width:${u.pct}%"></i></div><span class="sub nowrap">${esc(u.msg)}</span></div>`).join(""); }
+function patchChunk(link, blob, offset, onProg) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open("PATCH", link);
+    x.setRequestHeader("Tus-Resumable", "1.0.0"); x.setRequestHeader("Upload-Offset", String(offset)); x.setRequestHeader("Content-Type", "application/offset+octet-stream");
+    x.upload.onprogress = e => onProg(e.loaded);
+    x.onload = () => x.status >= 200 && x.status < 300 ? res(Number(x.getResponseHeader("Upload-Offset")) || offset + blob.size) : rej(new Error("Upload failed (" + x.status + ")"));
+    x.onerror = () => rej(new Error("Network error")); x.send(blob);
+  });
+}
+async function pump() {
+  if (uploading) return; uploading = true;
+  window.onbeforeunload = () => "Uploads are still running.";
+  for (const u of uploads) {
+    if (u.done || u.failed) continue;
+    try {
+      u.msg = "Starting"; paintQueue();
+      const title = u.name.replace(/\.[^.]+$/, "").replace(/^\d+[\s._-]+/, "").replace(/[_]+/g, " ").trim() || u.name;
+      const r = await api("lecture_upload_start", {course_id: u.courseId, title, size: u.file.size});
+      const CH = 64 * 1024 * 1024; let off = 0, tries = 0;
+      while (off < u.file.size) {
+        try { off = await patchChunk(r.upload_link, u.file.slice(off, off + CH), off, n => { u.pct = Math.round((off + n) / u.file.size * 100); u.msg = u.pct + "%"; paintQueue(); }); tries = 0; }
+        catch (e) { if (++tries > 5) throw e; u.msg = "Retrying…"; paintQueue(); await new Promise(z => setTimeout(z, 3000 * tries)); }
+      }
+      await api("lecture_upload_done", {id: r.lecture.id});
+      u.done = true; u.pct = 100; u.msg = "Uploaded · Vimeo is processing"; paintQueue();
+    } catch (e) { u.failed = true; u.msg = "Failed: " + e.message; paintQueue(); }
+  }
+  uploading = false; window.onbeforeunload = null;
+  await refresh();
+}
+
+// ---------- Settings ----------
+function vSettings(m) {
+  m.innerHTML = `<div class="top"><div><h1>Settings</h1></div></div>
+    <div class="card"><h2>Vimeo ${D.settings.vimeo_connected ? `<span class="tag ready">Connected</span>` : `<span class="tag error">Not connected</span>`}</h2>
+      <ol class="steps"><li>Open <a href="https://developer.vimeo.com/apps/new" target="_blank" rel="noopener">developer.vimeo.com/apps/new</a> and create an app (any name, e.g. "Wabbithire Lectures"). Choose "No" for other users.</li>
+      <li>On the app page, under <b>Generate an access token</b>, pick <b>Authenticated (you)</b> and tick: Public, Private, Create, Edit, Delete, Upload, Video Files.</li>
+      <li>Click <b>Generate</b>, copy the token and paste it here.</li></ol>
+      <div class="row"><div class="f"><label for="vt">Vimeo access token</label><input id="vt" type="password" autocomplete="off" placeholder="${D.settings.vimeo_connected ? "Paste a new token to replace the current one" : "Paste token"}"></div><button class="btn pri" id="vs">Save</button></div><div class="err" id="ve"></div>
+      <p class="sub">Videos play only on <b>${esc(D.settings.embed_domain || location.hostname || "your site")}</b>.</p></div>
+    <div class="card"><h2>Install on your Mac</h2><p>Open this page in <b>Safari</b>, then choose <b>File → Add to Dock</b>. It opens in its own window with the Wabbithire icon.</p></div>
+    <div class="card"><h2>Admin password</h2><div class="row"><div class="f"><label for="op">Current</label><input id="op" type="password" autocomplete="current-password"></div><div class="f"><label for="np">New (8+ characters)</label><input id="np" type="password" autocomplete="new-password"></div><button class="btn" id="cp">Change</button></div>
+      <div style="margin-top:14px"><button class="btn danger" id="lo">Log out</button></div></div>`;
+  m.querySelector("#vs").onclick = async () => { const t = m.querySelector("#vt").value.trim(), ve = m.querySelector("#ve"); if (!t) return;
+    try { const r = await api("set_vimeo_token", {token: t}); toast("Vimeo connected" + (r.name ? ": " + r.name : "")); await refresh(); } catch (e) { ve.textContent = e.message; } };
+  m.querySelector("#cp").onclick = async () => { try { const r = await api("change_password", {old: m.querySelector("#op").value, new: m.querySelector("#np").value}); setToken(r.token); toast("Password changed"); render(); } catch (e) { toast(e.message); } };
+  m.querySelector("#lo").onclick = async () => { try { await api("logout"); } catch {} setToken(null); renderLogin(false); };
+}
+
+boot();
+}
+</script>
+</body>
+</html>
